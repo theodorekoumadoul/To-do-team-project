@@ -1,0 +1,128 @@
+/* ===== Base ===== */
+* { /* sélecteur universel : s'applique à tous les éléments */
+  box-sizing: border-box; /* la largeur inclut le padding et la bordure, ce qui évite les débordements */
+} /* fin de la règle * */
+
+body { /* règle appliquée à toute la page */
+  font-family: Arial, sans-serif; /* police Arial, sinon une police sans empattement du système */
+  background-color: #f2f5f9; /* fond gris très clair */
+  color: #1f2933; /* couleur du texte : gris foncé */
+  margin: 0; /* supprime la marge par défaut du navigateur */
+  padding: 20px; /* espace intérieur autour du contenu */
+} /* fin de la règle body */
+
+.app { /* le conteneur principal (classe "app" dans le HTML) */
+  max-width: 500px; /* largeur maximale : la carte ne s'étire pas trop sur grand écran */
+  margin: 0 auto; /* 0 en haut et en bas, auto à gauche et à droite : centre la carte */
+  background-color: #ffffff; /* fond blanc */
+  padding: 24px; /* espace intérieur */
+  border-radius: 8px; /* coins arrondis */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* ombre légère sous la carte */
+} /* fin de la règle .app */
+
+h1 { /* le titre principal */
+  margin-top: 0; /* retire l'espace au-dessus du titre */
+  text-align: center; /* centre le texte */
+  color: #1d4e89; /* bleu foncé */
+} /* fin de la règle h1 */
+
+/* ===== Formulaire d'ajout ===== */
+.add-form { /* la boîte qui contient le champ et le bouton */
+  display: flex; /* place les enfants côte à côte */
+  gap: 8px; /* espace entre le champ et le bouton */
+  margin-bottom: 20px; /* espace en dessous, avant la liste */
+} /* fin de la règle .add-form */
+
+#task-input { /* le champ de saisie (sélecteur par id) */
+  flex: 1; /* prend toute la largeur disponible à côté du bouton */
+  padding: 10px; /* espace intérieur pour un champ plus confortable */
+  font-size: 1rem; /* taille du texte normale */
+  border: 2px solid #c5ced8; /* bordure grise de 2 pixels */
+  border-radius: 6px; /* coins arrondis */
+} /* fin de la règle #task-input */
+
+#task-input:focus { /* quand le champ est sélectionné (curseur dedans) */
+  outline: none; /* retire le contour par défaut du navigateur */
+  border-color: #1d4e89; /* la bordure devient bleue */
+} /* fin de la règle :focus */
+
+/* Saisie refusée (champ vide), classe ajoutée par script.js */
+#task-input.invalid { /* le champ quand le JS lui a ajouté la classe "invalid" */
+  border-color: #c0392b; /* bordure rouge */
+  background-color: #fdecea; /* fond rose très clair */
+} /* fin de la règle .invalid */
+
+#add-btn { /* le bouton "Ajouter" */
+  padding: 10px 16px; /* espace intérieur : 10px haut/bas, 16px gauche/droite */
+  font-size: 1rem; /* taille du texte */
+  color: #ffffff; /* texte blanc */
+  background-color: #1d4e89; /* fond bleu */
+  border: none; /* pas de bordure */
+  border-radius: 6px; /* coins arrondis */
+  cursor: pointer; /* le curseur devient une main au survol */
+} /* fin de la règle #add-btn */
+
+#add-btn:hover { /* quand la souris survole le bouton */
+  background-color: #163b69; /* le bleu devient plus foncé */
+} /* fin de la règle :hover */
+
+/* ===== Liste des tâches ===== */
+#task-list { /* la liste <ul> */
+  list-style: none; /* retire les puces */
+  margin: 0; /* retire la marge par défaut */
+  padding: 0; /* retire le retrait par défaut */
+} /* fin de la règle #task-list */
+
+.task { /* chaque tâche (<li class="task">) */
+  display: flex; /* texte et bouton sur la même ligne */
+  justify-content: space-between; /* texte à gauche, bouton à droite */
+  align-items: center; /* centre verticalement le texte et le bouton */
+  gap: 12px; /* espace minimal entre le texte et le bouton */
+  padding: 10px 0; /* espace en haut et en bas de chaque tâche */
+  border-bottom: 1px solid #e1e6ec; /* trait fin qui sépare les tâches */
+} /* fin de la règle .task */
+
+.task span { /* le texte d'une tâche */
+  flex: 1; /* prend toute la place libre : toute la zone est cliquable */
+  cursor: pointer; /* main au survol : indique qu'on peut cliquer pour terminer */
+  word-break: break-word; /* coupe les mots très longs au lieu de déborder */
+} /* fin de la règle .task span */
+
+.delete-btn { /* le bouton "Supprimer" */
+  padding: 6px 10px; /* espace intérieur */
+  font-size: 0.9rem; /* texte un peu plus petit que le reste */
+  color: #ffffff; /* texte blanc */
+  background-color: #c0392b; /* fond rouge */
+  border: none; /* pas de bordure */
+  border-radius: 6px; /* coins arrondis */
+  cursor: pointer; /* main au survol */
+} /* fin de la règle .delete-btn */
+
+.delete-btn:hover { /* au survol du bouton Supprimer */
+  background-color: #992d22; /* rouge plus foncé */
+} /* fin de la règle :hover */
+
+/* Tâche terminée, classe ajoutée par script.js */
+.task.done span { /* le texte d'une tâche qui a aussi la classe "done" (pas d'espace entre .task et .done) */
+  text-decoration: line-through; /* barre le texte */
+  color: #7b8794; /* gris clair : tâche terminée, moins visible */
+} /* fin de la règle .task.done span */
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) { /* les règles ci-dessous ne s'appliquent que si l'écran fait 600 pixels de large ou moins */
+  body { /* sur petit écran */
+    padding: 10px; /* marge extérieure réduite */
+  } /* fin de body */
+
+  .app { /* la carte principale sur petit écran */
+    padding: 16px; /* espace intérieur réduit */
+  } /* fin de .app */
+
+  .add-form { /* le formulaire sur petit écran */
+    flex-direction: column; /* champ et bouton passent l'un sous l'autre */
+  } /* fin de .add-form */
+
+  #add-btn { /* le bouton Ajouter sur petit écran */
+    width: 100%; /* il occupe toute la largeur : plus facile à toucher avec le pouce */
+  } /* fin de #add-btn */
+} /* fin du bloc @media */
