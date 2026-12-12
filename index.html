@@ -7,7 +7,18 @@
     <link rel="stylesheet" href="style.css">
     <script src="script.js"></script>
 </head>
-<body>
-    
-</body>
-</html>
+<body> <!-- début du corps : tout ce qui est visible -->
+  <main class="app"> <!-- conteneur principal de l'application, classe "app" utilisée par le CSS -->
+    <h1>ToDo List</h1> <!-- titre principal de la page -->
+
+    <div class="add-form"> <!-- boîte qui regroupe le champ et le bouton d'ajout -->
+      <input type="text" id="task-input" placeholder="Nouvelle tâche"> <!-- champ de saisie ; id lu par le JS ; placeholder = texte d'aide grisé -->
+      <button id="add-btn">Ajouter</button> <!-- bouton d'ajout ; id utilisé par le JS pour détecter le clic -->
+    </div> <!-- fin de la boîte du formulaire -->
+
+    <ul id="task-list"> <!-- liste à puces vide ; le JS y insère les tâches -->
+      <!-- Les tâches sont ajoutées ici par script.js -->
+    </ul> <!-- fin de la liste -->
+  </main> <!-- fin du conteneur principal -->
+</body> <!-- fin du corps -->
+</html> <!-- fin du document -->
