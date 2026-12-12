@@ -1,5 +1,4 @@
 /* ==========================================================
-<<<<<<< HEAD
    PARTIE C : ajouter et supprimer une tâche
    Branche : feature/javascript
    ========================================================== */
@@ -62,8 +61,7 @@ taskInput.addEventListener("input", function () { // quand le contenu du champ c
 }); // fin de l'écouteur de saisie
 
 taskList.addEventListener("click", deleteTask); // un seul écouteur sur la liste : il voit les clics de tous les <li>, même ceux créés plus tard
-=======
-   PARTIE D : marquer une tâche comme terminée
+  /*PARTIE D : marquer une tâche comme terminée
    Branche : feature/js-done
    ========================================================== */
 
@@ -75,4 +73,3 @@ function toggleDone(event) { // "event" décrit le clic reçu
 } // fin de toggleDone
 
 document.getElementById("task-list").addEventListener("click", toggleDone); // un écouteur sur la liste : il voit les clics de toutes les tâches, même celles ajoutées plus tard
->>>>>>> main
